@@ -9,6 +9,7 @@ import FirebaseCore
 @main
 struct ChoreoBookApp: App {
     @StateObject private var authViewModel = AuthViewModel()
+    @StateObject private var routineManager = RoutineManager()
 
     init() {
         FirebaseApp.configure()
@@ -18,12 +19,13 @@ struct ChoreoBookApp: App {
         WindowGroup {
             VStack {
                 if authViewModel.isSignedIn {
-                    Text("Signed in")
+                    Text("Routines")
                 } else {
                     LoginView()
                 }
             }
             .environmentObject(authViewModel)
+            .environmentObject(routineManager)
         }
     }
 }
