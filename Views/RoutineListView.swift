@@ -20,13 +20,15 @@ struct RoutineListView: View {
                 } else {
                     List {
                         ForEach(routineManager.routines) { routine in
-                            RoutineRowView(routine: routine)
-                                .swipeActions {
-                                    Button("Delete") {
-                                        routineManager.deleteRoutine(routine: routine)
-                                    }
-                                    .tint(.red)
+                            NavigationLink(destination: RoutineDetailView(routine: routine)) {
+                                RoutineRowView(routine: routine)
+                            }
+                            .swipeActions {
+                                Button("Delete") {
+                                    routineManager.deleteRoutine(routine: routine)
                                 }
+                                .tint(.red)
+                            }
                         }
                     }
                 }

@@ -40,6 +40,16 @@ class RoutineManager: ObservableObject {
             }
     }
 
+    func updateRoutine(routine: Routine) {
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        guard let routineID = routine.id else { return }
+        do {
+            try db.collection("users").document(uid).collection("routines").document(routineID).setData(from: routine)
+        } catch {
+            print("Error updating routine: \(error)")
+        }
+    }
+
     func deleteRoutine(routine: Routine) {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         guard let routineID = routine.id else { return }

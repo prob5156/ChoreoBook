@@ -2,6 +2,8 @@
 //  RoutineRowView.swift
 //  ChoreoBook
 //
+//  List er protita row: icon, title, song, difficulty, stage ready mark.
+//
 
 import SwiftUI
 
@@ -10,6 +12,7 @@ struct RoutineRowView: View {
 
     var body: some View {
         HStack {
+            // Difficulty er rong e music icon
             Image(systemName: "music.note")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
@@ -28,6 +31,11 @@ struct RoutineRowView: View {
             }
 
             Spacer()
+
+            if routine.isStageReady {
+                Image(systemName: "star.fill")
+                    .foregroundColor(.yellow)
+            }
         }
     }
 }
