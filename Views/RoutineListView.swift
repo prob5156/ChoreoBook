@@ -7,19 +7,31 @@ import SwiftUI
 
 struct RoutineListView: View {
     @EnvironmentObject var routineManager: RoutineManager
+
     @State private var showingAddRoutine = false
+    @State private var showOnlyReady = false
+
+    var filteredRoutines: [Routine] {
+        if showOnlyReady {
+            return routineManager.routines.filter { $0.isStageReady }
+        }
+        return routineManager.routines
+    }
 
     var body: some View {
         NavigationStack {
             VStack {
-                if routineManager.routines.isEmpty {
+                Toggle("Show only Stage Ready", isOn: $showOnlyReady)
+                    .padding(.horizontal)
+
+                if filteredRoutines.isEmpty {
                     Spacer()
-                    Text("No routine yet. Tap + to add one.")
+                    Text(showOnlyReady ? "No stage ready routine yet" : "No routine yet. Tap + to add one.")
                         .foregroundColor(.secondary)
                     Spacer()
                 } else {
                     List {
-                        ForEach(routineManager.routines) { routine in
+                        ForEach(filteredRoutines) { routine in
                             NavigationLink(destination: RoutineDetailView(routine: routine)) {
                                 RoutineRowView(routine: routine)
                             }
