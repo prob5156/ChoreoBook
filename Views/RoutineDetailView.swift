@@ -7,7 +7,9 @@ import SwiftUI
 
 struct RoutineDetailView: View {
     @EnvironmentObject var routineManager: RoutineManager
+
     @State var routine: Routine
+    @State private var showingEdit = false
 
     var body: some View {
         VStack(spacing: 20) {
@@ -51,6 +53,12 @@ struct RoutineDetailView: View {
         .padding()
         .navigationTitle("Routine")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarItems(trailing: Button("Edit") {
+            showingEdit = true
+        })
+        .sheet(isPresented: $showingEdit) {
+            EditRoutineView(routineManager: routineManager, routine: $routine)
+        }
         .onDisappear {
             routineManager.updateRoutine(routine: routine)
         }
