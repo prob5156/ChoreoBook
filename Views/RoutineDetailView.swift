@@ -48,6 +48,13 @@ struct RoutineDetailView: View {
 
             StageReadyToggle(isReady: $routine.isStageReady)
 
+            NavigationLink(destination: PracticeView(routine: $routine)) {
+                Text("Start 8-Count Practice")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+
             Spacer()
         }
         .padding()
