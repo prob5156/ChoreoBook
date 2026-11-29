@@ -47,6 +47,9 @@ struct RoutineListView: View {
             }
             .navigationTitle("My Routines")
             .navigationBarItems(
+                leading: NavigationLink(destination: ProfileView()) {
+                    Image(systemName: "person.circle")
+                },
                 trailing: Button(action: {
                     showingAddRoutine = true
                 }) {
