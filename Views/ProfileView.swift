@@ -2,6 +2,8 @@
 //  ProfileView.swift
 //  ChoreoBook
 //
+//  User er email, mot routine, stage ready routine, ar Sign Out.
+//
 
 import SwiftUI
 
@@ -9,6 +11,7 @@ struct ProfileView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
     @EnvironmentObject var routineManager: RoutineManager
 
+    // Computed property
     var readyCount: Int {
         routineManager.routines.filter { $0.isStageReady }.count
     }
@@ -20,37 +23,18 @@ struct ProfileView: View {
                 .frame(width: 100, height: 100)
                 .foregroundColor(.purple)
 
+            // optional chaining + nil-coalescing (Lab 1)
             Text(authViewModel.user?.email ?? "No email")
                 .font(.headline)
 
             HStack(spacing: 20) {
-                VStack {
-                    Text("\(routineManager.routines.count)")
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
-                    Text("Total Routines")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(15)
-
-                VStack {
-                    Text("\(readyCount)")
-                        .font(.system(size: 40, weight: .bold, design: .rounded))
-                    Text("Stage Ready")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(15)
+                StatBox(title: "Total Routines", value: routineManager.routines.count)
+                StatBox(title: "Stage Ready", value: readyCount)
             }
 
             Spacer()
 
+            // Lab 4 er Sign Out button er motoi
             Button(action: {
                 routineManager.clear()
                 authViewModel.signOut()
@@ -65,5 +49,25 @@ struct ProfileView: View {
         }
         .padding()
         .navigationTitle("Profile")
+    }
+}
+
+// Choto ekta reusable box
+struct StatBox: View {
+    let title: String
+    let value: Int
+
+    var body: some View {
+        VStack {
+            Text("\(value)")
+                .font(.system(size: 40, weight: .bold, design: .rounded))
+            Text(title)
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(Color.gray.opacity(0.1))
+        .cornerRadius(15)
     }
 }

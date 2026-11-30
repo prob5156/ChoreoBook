@@ -2,12 +2,19 @@
 //  RoutineDetailView.swift
 //  ChoreoBook
 //
+//  Ekta routine er pura detail. Ekhane:
+//   - "Ready for Stage" Toggle (StageReadyToggle, @Binding)
+//   - 8-Count Practice e jawa (PracticeView, @Binding)
+//   - Edit button (EditRoutineView sheet, @Binding)
+//  Screen theke beriye gele (.onDisappear) change gula Firestore e save hoy.
+//
 
 import SwiftUI
 
 struct RoutineDetailView: View {
     @EnvironmentObject var routineManager: RoutineManager
 
+    // List theke asha routine er ekta copy. @State tai ekhane change kora jay.
     @State var routine: Routine
     @State private var showingEdit = false
 
@@ -46,6 +53,7 @@ struct RoutineDetailView: View {
 
             Text("Practiced sections: \(routine.practicedSections)")
 
+            // Child view e @Binding pathacchi ($ diye)
             StageReadyToggle(isReady: $routine.isStageReady)
 
             NavigationLink(destination: PracticeView(routine: $routine)) {
@@ -67,11 +75,13 @@ struct RoutineDetailView: View {
             EditRoutineView(routineManager: routineManager, routine: $routine)
         }
         .onDisappear {
+            // Stage ready / practice er change Firestore e save
             routineManager.updateRoutine(routine: routine)
         }
     }
 }
 
+// Lab 5 er ControlPanelView er motoi: @Binding + Toggle
 struct StageReadyToggle: View {
     @Binding var isReady: Bool
 
